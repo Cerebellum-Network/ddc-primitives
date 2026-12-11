@@ -1,5 +1,5 @@
 use polkadot_sdk::frame_system::Config;
-use polkadot_sdk::sp_runtime::DispatchResult;
+use polkadot_sdk::sp_runtime::{DispatchError, DispatchResult};
 
 use crate::{ClusterId, NodePubKey};
 
@@ -30,6 +30,29 @@ pub trait StakerCreator<T: Config, Balance> {
 		cluster_controller: T::AccountId,
 		cluster_id: ClusterId,
 	) -> DispatchResult;
+}
+
+/// Moves a cluster bond between keys when a cluster's manager or reserve rotates.
+pub trait ClusterBondController<T: Config, Balance> {
+	/// Makes `new_controller` the controller of the bond `old_controller` controls; the stash,
+	/// lock and unlocking chunks are unchanged. Does nothing when `old_controller` controls no bond.
+	fn rekey_cluster_controller(
+		old_controller: &T::AccountId,
+		new_controller: &T::AccountId,
+	) -> DispatchResult;
+
+	/// Moves the bond backed by `old_stash` to `new_stash`: the bonded funds are transferred and
+	/// locked on `new_stash`. Returns the amount moved, zero when `old_stash` backs no bond.
+	fn move_cluster_bond(
+		old_stash: &T::AccountId,
+		new_stash: &T::AccountId,
+	) -> Result<Balance, DispatchError>;
+
+	/// Whether `account` controls a cluster bond.
+	fn controls_cluster_bond(account: &T::AccountId) -> bool;
+
+	/// Whether `account` is the stash of a cluster bond.
+	fn backs_cluster_bond(account: &T::AccountId) -> bool;
 }
 
 pub enum StakingVisitorError {
