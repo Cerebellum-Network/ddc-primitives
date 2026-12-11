@@ -1,3 +1,5 @@
+use crate::ClusterId;
+
 /// A number of members.
 ///
 /// This also serves as a number of voting members, and since for motions, each member may
@@ -22,4 +24,11 @@ pub trait DefaultVote {
 
 pub trait SeatsConsensus {
     fn get_threshold(seats: MemberCount) -> MemberCount;
+}
+
+/// Cluster governance as other pallets see it.
+pub trait ClusterGovQuery {
+    /// Whether a governance process for `cluster_id` is open: a cluster-governance proposal, or
+    /// the cluster's last referendum while it is ongoing.
+    fn is_governance_ongoing(cluster_id: &ClusterId) -> bool;
 }
