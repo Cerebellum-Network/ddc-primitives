@@ -44,8 +44,9 @@ pub enum SkipReason {
 impl SkipReason {
 	pub fn until_millis(&self) -> u64 {
 		match self {
-			Self::CrashDetected { until_millis } | Self::Quarantined { until_millis } =>
-				*until_millis,
+			Self::CrashDetected { until_millis } | Self::Quarantined { until_millis } => {
+				*until_millis
+			},
 		}
 	}
 }
@@ -137,11 +138,13 @@ impl OcwClusterQueue {
 			Some(previous)
 				if previous.arms(min_walks, tolerance_millis)
 					|| now.saturating_sub(previous.last_failure_millis) <= tolerance_millis =>
+			{
 				UnreachableRecord {
 					walks: previous.walks.saturating_add(1),
 					first_failure_millis: previous.first_failure_millis,
 					last_failure_millis: now,
-				},
+				}
+			},
 			_ => UnreachableRecord::starting_at(now),
 		};
 		local_storage_set(StorageKind::PERSISTENT, &unreachable_key, &record.encode());
@@ -429,7 +432,7 @@ mod tests {
 			fail_walks(&queue, set_now, MIN_WALKS, 0, TOLERANCE_MILLIS);
 
 			let lapsed = TOLERANCE_MILLIS + UNREACHABLE_MILLIS;
-			assert!(UNREACHABLE_MILLIS > TOLERANCE_MILLIS);
+			const { assert!(UNREACHABLE_MILLIS > TOLERANCE_MILLIS) };
 			set_now(lapsed);
 			drop(queue.try_enter(&cluster(1)).expect("retried after the quarantine lapsed"));
 			assert_eq!(record_unreachable(&queue, 1), Some(lapsed + UNREACHABLE_MILLIS));
@@ -444,7 +447,7 @@ mod tests {
 			fail_walks(&queue, set_now, MIN_WALKS, 0, TOLERANCE_MILLIS);
 
 			set_now(TOLERANCE_MILLIS + UNREACHABLE_MILLIS);
-			assert!(UNREACHABLE_MILLIS < QUARANTINE_MILLIS);
+			const { assert!(UNREACHABLE_MILLIS < QUARANTINE_MILLIS) };
 			assert!(queue.try_enter(&cluster(1)).is_ok());
 		});
 	}
