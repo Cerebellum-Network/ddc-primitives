@@ -41,3 +41,21 @@ jobs:
           cache-on-failure: true
       - name: Check with Clippy
         run: cargo clippy --locked --all-targets --all-features -- --deny warnings
+
+  tests:
+    name: Run Tests
+    needs: format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.91.0
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Run tests
+        run: cargo test --locked
