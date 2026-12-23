@@ -27,11 +27,9 @@ use scale_info::{
 use serde::{Deserialize, Serialize};
 pub mod contracts;
 #[cfg(feature = "runtime")]
-pub mod traits;
-#[cfg(feature = "runtime")]
-use polkadot_sdk::sp_std::str::FromStr;
-#[cfg(feature = "runtime")]
 pub mod ocw_cluster_queue;
+#[cfg(feature = "runtime")]
+pub mod traits;
 
 #[cfg(feature = "runtime")]
 parameter_types! {
@@ -186,7 +184,6 @@ impl<AccountId> Default for ClusterParams<AccountId> {
 	Serialize,
 	Deserialize,
 )]
-#[cfg(feature = "runtime")]
 #[scale_info(skip_type_params(Balance, BlockNumber, T))]
 pub struct ClusterProtocolParams<Balance, BlockNumber, AccountId> {
 	pub treasury_share: Perquintill,
@@ -248,7 +245,6 @@ pub struct ClusterBondingParams<BlockNumber> {
 	DecodeWithMemTracking,
 	TypeInfo,
 )]
-#[cfg(feature = "runtime")]
 pub struct AggregatorInfo {
 	pub node_pub_key: NodePubKey,
 	pub node_params: StorageNodeParams,
@@ -271,7 +267,6 @@ pub struct AggregatorInfo {
 	Decode,
 	TypeInfo,
 )]
-#[cfg(feature = "runtime")]
 pub enum NodePubKey {
 	StoragePubKey(StorageNodePubKey),
 }
@@ -392,7 +387,6 @@ impl TryFrom<u8> for NodeType {
 	Decode,
 	DecodeWithMemTracking,
 )]
-#[cfg(feature = "runtime")]
 pub struct AccountId32Hex {
 	pub id: [u8; 32],
 }
@@ -458,7 +452,6 @@ impl From<AccountId32Hex> for AccountId32 {
 	Decode,
 	TypeInfo,
 )]
-#[cfg(feature = "runtime")]
 pub enum StorageNodeMode {
 	/// DDC Storage node operates with enabled caching in RAM and stores data in Hard Drive
 	Full = 1,
@@ -486,7 +479,6 @@ pub enum StorageNodeMode {
 	Decode,
 	TypeInfo,
 )]
-#[cfg(feature = "runtime")]
 pub struct StorageNodeParams {
 	pub mode: StorageNodeMode,
 	pub host: Vec<u8>,
@@ -529,7 +521,6 @@ pub enum NodeParams {
 	Serialize,
 	Deserialize,
 )]
-#[cfg(feature = "runtime")]
 pub enum ClusterStatus {
 	Unbonded,
 	Bonded,
@@ -550,7 +541,6 @@ pub enum ClusterStatus {
 	Serialize,
 	Deserialize,
 )]
-#[cfg(feature = "runtime")]
 pub enum ClusterNodeKind {
 	Genesis,
 	External,
@@ -571,7 +561,6 @@ pub enum ClusterNodeKind {
 	Serialize,
 	Deserialize,
 )]
-#[cfg(feature = "runtime")]
 pub enum ClusterNodeStatus {
 	AwaitsValidation,
 	ValidationSucceeded,
@@ -590,7 +579,6 @@ pub struct ClusterNodeState<BlockNumber> {
 #[derive(
 	Clone, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, PartialEq, Default,
 )]
-#[cfg(feature = "runtime")]
 pub struct ClusterNodesStats {
 	pub await_validation: ClusterNodesCount,
 	pub validation_succeeded: ClusterNodesCount,
@@ -602,7 +590,6 @@ pub struct ClusterNodesStats {
 #[derive(
 	PartialEq, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, Default, Clone,
 )]
-#[cfg(feature = "runtime")]
 pub struct CustomerCharge {
 	pub transfer: u128, // charge in tokens for transferred bytes
 	pub storage: u128,  // charge in tokens for stored bytes
@@ -616,7 +603,6 @@ pub struct CustomerCharge {
 #[derive(
 	PartialEq, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, Default, Clone,
 )]
-#[cfg(feature = "runtime")]
 pub struct ProviderReward {
 	pub transfer: u128, // reward in tokens for transferred bytes
 	pub storage: u128,  // reward in tokens for stored bytes
@@ -629,7 +615,6 @@ pub struct ProviderReward {
 #[derive(
 	Clone, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, PartialEq, Default,
 )]
-#[cfg(feature = "runtime")]
 pub struct MMRProof {
 	pub proof: Vec<DeltaUsageHash>,
 }
@@ -755,7 +740,6 @@ pub struct PayoutFingerprintParams<AccountId> {
 #[derive(
 	Debug, Serialize, Deserialize, Clone, Encode, Decode, DecodeWithMemTracking, TypeInfo, PartialEq,
 )]
-#[cfg(feature = "runtime")]
 pub enum AggregateKey {
 	NodeAggregateKey(NodePubKey),
 	BucketAggregateKey(BucketId),
