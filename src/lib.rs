@@ -210,7 +210,7 @@ pub struct ClusterProtocolParams<Balance, BlockNumber, AccountId> {
 	pub cost_per_ram_unit: u128,
 	pub customer_deposit_contract: AccountId,
 	/// Minimum monthly yield, atto-USD per 30 days: the least the network should earn from the
-	/// cluster per month. Placeholder, not enforced.
+	/// cluster per month.
 	pub min_monthly_yield: u128,
 }
 
