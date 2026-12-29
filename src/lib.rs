@@ -192,8 +192,7 @@ pub struct ClusterProtocolParams<Balance, BlockNumber, AccountId> {
 	pub storage_bond_size: Balance,
 	pub storage_chill_delay: BlockNumber,
 	pub storage_unbonding_delay: BlockNumber,
-	// The cost_per_* fields are base minimum fees the cluster guarantees the network. It may charge
-	// its customers more off chain; on chain, deposits are charged at exactly these fees.
+	// The cost_per_* fields are base minimum fees the cluster guarantees the network.
 	/// Base minimum fee, atto-USD per MiB uploaded (OneTime charging); per MiB-month under the
 	/// Monthly mode (Beta).
 	pub cost_per_mb_stored: u128,
@@ -210,10 +209,12 @@ pub struct ClusterProtocolParams<Balance, BlockNumber, AccountId> {
 	/// Base minimum fee, atto-USD per GiB-second of memory (peak GiB × wall-clock seconds).
 	pub cost_per_ram_unit: u128,
 	pub customer_deposit_contract: AccountId,
+	/// Minimum monthly yield, atto-USD per 30 days: the least the network should earn from the
+	/// cluster per month. Placeholder, not enforced.
+	pub min_monthly_yield: u128,
 }
 
-/// Base minimum fees the cluster guarantees the network. It may charge its customers more off
-/// chain; on chain, deposits are charged at exactly these fees.
+/// Base minimum fees the cluster guarantees the network.
 #[cfg(feature = "runtime")]
 #[derive(Clone, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, PartialEq)]
 pub struct ClusterPricingParams {
