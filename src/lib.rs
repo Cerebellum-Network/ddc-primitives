@@ -192,25 +192,43 @@ pub struct ClusterProtocolParams<Balance, BlockNumber, AccountId> {
 	pub storage_bond_size: Balance,
 	pub storage_chill_delay: BlockNumber,
 	pub storage_unbonding_delay: BlockNumber,
+	// The cost_per_* fields are the fee basis the cluster guarantees the network. It may charge
+	// its customers more off chain; on chain, deposits are charged at exactly these prices.
+	/// Minimum network price, atto-USD per MiB stored per month.
 	pub cost_per_mb_stored: u128,
+	/// Minimum network price, atto-USD per MiB delivered.
 	pub cost_per_mb_streamed: u128,
+	/// Minimum network price, atto-USD per PUT request.
 	pub cost_per_put_request: u128,
+	/// Minimum network price, atto-USD per GET request.
 	pub cost_per_get_request: u128,
+	/// Minimum network price, atto-USD per GPU unit (one H100-second).
 	pub cost_per_gpu_unit: u128,
+	/// Minimum network price, atto-USD per CPU-second of CPU time used.
 	pub cost_per_cpu_unit: u128,
+	/// Minimum network price, atto-USD per GiB-second of memory (peak GiB × wall-clock seconds).
 	pub cost_per_ram_unit: u128,
 	pub customer_deposit_contract: AccountId,
 }
 
+/// The fee basis the cluster guarantees the network. It may charge its customers more off chain;
+/// on chain, deposits are charged at exactly these prices.
 #[cfg(feature = "runtime")]
 #[derive(Clone, Encode, Decode, DecodeWithMemTracking, RuntimeDebug, TypeInfo, PartialEq)]
 pub struct ClusterPricingParams {
+	/// Minimum network price, atto-USD per MiB stored per month.
 	pub cost_per_mb_stored: u128,
+	/// Minimum network price, atto-USD per MiB delivered.
 	pub cost_per_mb_streamed: u128,
+	/// Minimum network price, atto-USD per PUT request.
 	pub cost_per_put_request: u128,
+	/// Minimum network price, atto-USD per GET request.
 	pub cost_per_get_request: u128,
+	/// Minimum network price, atto-USD per GPU unit (one H100-second).
 	pub cost_per_gpu_unit: u128,
+	/// Minimum network price, atto-USD per CPU-second of CPU time used.
 	pub cost_per_cpu_unit: u128,
+	/// Minimum network price, atto-USD per GiB-second of memory (peak GiB × wall-clock seconds).
 	pub cost_per_ram_unit: u128,
 }
 
